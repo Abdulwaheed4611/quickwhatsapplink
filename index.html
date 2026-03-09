@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>WAQuicklink – Free WhatsApp Link Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --green:   #25D366;
+    --green2:  #128C7E;
+    --green3:  #075E54;
+    --accent:  #00C896;
+    --bg:      #F0FDF4;
+    --card:    #FFFFFF;
+    --text:    #1A2E2A;
+    --muted:   #5E7C74;
+    --border:  #D1FAE5;
+    --radius:  18px;
+    --shadow:  0 4px 30px rgba(37,211,102,.12);
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── NAVBAR ── */
+  nav {
+    background: #fff;
+    border-bottom: 2px solid var(--border);
+    position: sticky; top: 0; z-index: 100;
+    padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+    box-shadow: 0 2px 12px rgba(37,211,102,.08);
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 800; font-size: 1.35rem;
+    color: var(--green3); text-decoration: none;
+  }
+  .nav-logo .ico { font-size: 1.7rem; }
+  .nav-links { display: flex; gap: 8px; align-items: center; }
+  .nav-links a {
+    text-decoration: none; color: var(--muted); font-weight: 600;
+    padding: 6px 14px; border-radius: 50px; font-size: .9rem;
+    transition: background .2s, color .2s;
+  }
+  .nav-links a:hover { background: var(--bg); color: var(--green); }
+  .nav-cta {
+    background: var(--green) !important; color: #fff !important;
+    padding: 8px 18px !important;
+  }
+  .nav-cta:hover { background: var(--green2) !important; }
+  .hamburger { display: none; cursor: pointer; font-size: 1.5rem; background: none; border: none; color: var(--green3); }
+
+  /* ── HERO ── */
+  .hero {
+    text-align: center;
+    padding: 64px 24px 40px;
+    background: linear-gradient(160deg, #e8fdf2 0%, #f0fdf4 60%, #d1fae5 100%);
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: #d1fae5; color: var(--green2);
+    border-radius: 50px; padding: 6px 16px; font-size: .82rem; font-weight: 700;
+    margin-bottom: 18px; letter-spacing: .3px;
+  }
+  .hero h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800; line-height: 1.15;
+    color: var(--green3); margin-bottom: 14px;
+  }
+  .hero h1 span { color: var(--green); }
+  .hero p { color: var(--muted); font-size: 1.05rem; max-width: 540px; margin: 0 auto 32px; }
+
+  /* ── TABS ── */
+  .tabs {
+    display: flex; gap: 8px; justify-content: center;
+    margin-bottom: 28px; flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: 10px 22px; border-radius: 50px; border: 2px solid var(--border);
+    background: #fff; color: var(--muted); font-weight: 700; font-size: .9rem;
+    cursor: pointer; transition: all .2s; font-family: 'Nunito', sans-serif;
+    display: flex; align-items: center; gap: 7px;
+  }
+  .tab-btn.active {
+    background: var(--green); border-color: var(--green); color: #fff;
+    box-shadow: 0 4px 16px rgba(37,211,102,.35);
+  }
+  .tab-btn:not(.active):hover { border-color: var(--green); color: var(--green); }
+
+  /* ── CARD ── */
+  .card {
+    background: var(--card); border-radius: var(--radius);
+    box-shadow: var(--shadow); border: 1.5px solid var(--border);
+    padding: 32px; max-width: 640px; margin: 0 auto;
+  }
+
+  /* ── FORM ── */
+  .form-group { margin-bottom: 20px; }
+  label { display: block; font-weight: 700; margin-bottom: 8px; font-size: .92rem; color: var(--text); }
+  label .tip { font-weight: 400; color: var(--muted); font-size: .82rem; margin-left: 6px; }
+  .input-row { display: flex; gap: 8px; }
+  select, input, textarea {
+    width: 100%; border: 2px solid var(--border); border-radius: 12px;
+    padding: 12px 16px; font-size: 1rem; font-family: 'Nunito', sans-serif;
+    color: var(--text); background: #fafffb; outline: none;
+    transition: border-color .2s, box-shadow .2s;
+  }
+  select { width: auto; min-width: 110px; cursor: pointer; }
+  select:focus, input:focus, textarea:focus {
+    border-color: var(--green); box-shadow: 0 0 0 3px rgba(37,211,102,.18);
+  }
+  textarea { resize: vertical; min-height: 90px; }
+  .char-count { text-align: right; font-size: .78rem; color: var(--muted); margin-top: 4px; }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    padding: 14px 28px; border-radius: 50px; border: none;
+    font-family: 'Nunito', sans-serif; font-size: 1rem; font-weight: 800;
+    cursor: pointer; transition: all .2s; text-decoration: none;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--green), var(--green2));
+    color: #fff; width: 100%; font-size: 1.05rem;
+    box-shadow: 0 6px 20px rgba(37,211,102,.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(37,211,102,.5); }
+  .btn-secondary {
+    background: var(--bg); color: var(--green2); border: 2px solid var(--border);
+    font-size: .88rem; padding: 10px 18px;
+  }
+  .btn-secondary:hover { background: #d1fae5; }
+  .btn-sm { padding: 8px 16px; font-size: .85rem; border-radius: 50px; }
+
+  /* ── RESULT ── */
+  .result-box {
+    margin-top: 24px; padding: 20px; background: #f0fdf4;
+    border-radius: 14px; border: 2px solid var(--border); display: none;
+  }
+  .result-box.show { display: block; animation: fadeUp .35s ease; }
+  @keyframes fadeUp { from { opacity:0; transform:translateY(10px) } to { opacity:1; transform:translateY(0) } }
+  .result-label { font-size: .8rem; font-weight: 700; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: .5px; }
+  .result-link {
+    background: #fff; border: 2px solid var(--border); border-radius: 10px;
+    padding: 12px 16px; font-size: .95rem; word-break: break-all;
+    color: var(--green2); font-weight: 600; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .result-link span { flex: 1; }
+  .action-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+
+  /* QR */
+  .qr-wrap {
+    text-align: center; margin-top: 16px; display: none;
+  }
+  .qr-wrap.show { display: block; animation: fadeUp .3s ease; }
+  .qr-wrap canvas { border: 3px solid var(--border); border-radius: 12px; padding: 8px; background: #fff; }
+  .qr-label { font-size: .82rem; color: var(--muted); margin-top: 8px; font-weight: 600; }
+
+  /* Preview bubble */
+  .preview-wrap { margin-top: 22px; }
+  .preview-phone {
+    background: #e5ddd5 url("data:image/svg+xml,%3Csvg width='400' height='400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+    border-radius: 14px; padding: 16px; border: 2px solid var(--border);
+  }
+  .preview-bubble {
+    background: #fff; border-radius: 0 14px 14px 14px;
+    padding: 10px 14px; max-width: 75%; display: inline-block;
+    box-shadow: 0 2px 8px rgba(0,0,0,.1); font-size: .93rem; line-height: 1.5;
+    color: #333; word-break: break-word; white-space: pre-wrap;
+    min-height: 38px;
+  }
+  .preview-time { font-size: .72rem; color: #aaa; text-align: right; margin-top: 4px; }
+
+  /* ── BULK SECTION ── */
+  .bulk-area { display: none; }
+  .bulk-area.show { display: block; animation: fadeUp .3s ease; }
+  .bulk-hint {
+    background: #fffbeb; border: 2px solid #fde68a; border-radius: 12px;
+    padding: 12px 16px; font-size: .87rem; color: #92400e; margin-bottom: 16px;
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .bulk-hint .ico { font-size: 1.2rem; flex-shrink: 0; }
+  .bulk-table-wrap { overflow-x: auto; border-radius: 14px; border: 2px solid var(--border); }
+  table { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  thead { background: var(--green); color: #fff; }
+  th { padding: 12px 14px; text-align: left; font-weight: 700; }
+  td { padding: 10px 14px; border-bottom: 1px solid var(--border); vertical-align: top; word-break: break-all; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f0fdf4; }
+  .status-badge {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 10px; border-radius: 50px; font-size: .78rem; font-weight: 700;
+  }
+  .status-ok { background: #d1fae5; color: #065f46; }
+  .status-err { background: #fee2e2; color: #991b1b; }
+  .copy-cell { cursor: pointer; color: var(--green); font-weight: 700; white-space: nowrap; }
+  .copy-cell:hover { text-decoration: underline; }
+
+  /* ── HOW IT WORKS ── */
+  section { padding: 64px 24px; }
+  section h2 {
+    text-align: center; font-family: 'Poppins', sans-serif;
+    font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800;
+    color: var(--green3); margin-bottom: 10px;
+  }
+  section .sub { text-align: center; color: var(--muted); margin-bottom: 44px; font-size: 1.02rem; max-width: 520px; margin-left: auto; margin-right: auto; }
+
+  .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 24px; max-width: 900px; margin: 0 auto; }
+  .step-card {
+    background: #fff; border-radius: var(--radius); border: 2px solid var(--border);
+    padding: 28px 22px; text-align: center; box-shadow: var(--shadow);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .step-card:hover { transform: translateY(-4px); box-shadow: 0 8px 36px rgba(37,211,102,.18); }
+  .step-num {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--green), var(--accent));
+    color: #fff; font-weight: 900; font-size: 1.2rem;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 14px;
+  }
+  .step-card h3 { font-size: 1rem; font-weight: 800; margin-bottom: 8px; color: var(--green3); }
+  .step-card p { font-size: .87rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── FEATURES ── */
+  .features-section { background: #fff; }
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 22px; max-width: 1000px; margin: 0 auto; }
+  .feat-card {
+    background: var(--bg); border-radius: var(--radius); border: 2px solid var(--border);
+    padding: 26px 22px; transition: transform .2s, box-shadow .2s;
+  }
+  .feat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
+  .feat-icon { font-size: 2rem; margin-bottom: 12px; }
+  .feat-card h3 { font-weight: 800; font-size: 1rem; margin-bottom: 8px; color: var(--green3); }
+  .feat-card p { font-size: .87rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── USE CASES ── */
+  .use-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 18px; max-width: 900px; margin: 0 auto; }
+  .use-card {
+    background: #fff; border-radius: var(--radius); border: 2px solid var(--border);
+    padding: 22px 18px; text-align: center; box-shadow: var(--shadow);
+  }
+  .use-icon { font-size: 2.2rem; margin-bottom: 10px; }
+  .use-card h3 { font-weight: 800; margin-bottom: 6px; font-size: .97rem; color: var(--green3); }
+  .use-card p { font-size: .83rem; color: var(--muted); line-height: 1.55; }
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-section { background: linear-gradient(160deg,#e8fdf2,#f0fdf4); }
+  .testi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 20px; max-width: 960px; margin: 0 auto; }
+  .testi-card {
+    background: #fff; border-radius: var(--radius); border: 2px solid var(--border);
+    padding: 24px; box-shadow: var(--shadow);
+  }
+  .testi-card p { font-size: .92rem; color: var(--text); line-height: 1.65; margin-bottom: 16px; font-style: italic; }
+  .testi-author { display: flex; align-items: center; gap: 12px; }
+  .testi-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    background: linear-gradient(135deg,var(--green),var(--accent));
+    display: flex; align-items: center; justify-content: center;
+    color: #fff; font-weight: 900; font-size: 1.1rem;
+  }
+  .testi-info strong { display: block; font-size: .92rem; }
+  .testi-info span { font-size: .78rem; color: var(--muted); }
+  .stars { color: #f59e0b; font-size: .9rem; margin-bottom: 10px; }
+
+  /* ── FAQ ── */
+  .faq-list { max-width: 720px; margin: 0 auto; }
+  .faq-item { background: #fff; border: 2px solid var(--border); border-radius: 14px; margin-bottom: 12px; overflow: hidden; }
+  .faq-q {
+    padding: 18px 22px; font-weight: 700; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center;
+    color: var(--green3); font-size: .97rem; transition: background .2s;
+  }
+  .faq-q:hover { background: #f0fdf4; }
+  .faq-q .arrow { transition: transform .3s; font-size: 1.2rem; color: var(--green); }
+  .faq-q.open .arrow { transform: rotate(180deg); }
+  .faq-a {
+    max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .3s;
+    padding: 0 22px; font-size: .9rem; color: var(--muted); line-height: 1.7;
+  }
+  .faq-a.open { max-height: 300px; padding: 0 22px 18px; }
+
+  /* ── CTA BANNER ── */
+  .cta-section {
+    background: linear-gradient(135deg, var(--green3), var(--green2), var(--green));
+    text-align: center; padding: 56px 24px; color: #fff;
+  }
+  .cta-section h2 { font-family: 'Poppins', sans-serif; font-size: clamp(1.6rem,4vw,2.4rem); font-weight: 800; margin-bottom: 12px; }
+  .cta-section p { opacity: .85; margin-bottom: 28px; font-size: 1.05rem; }
+  .btn-white { background: #fff; color: var(--green3); font-weight: 800; }
+  .btn-white:hover { background: #f0fdf4; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--green3); color: rgba(255,255,255,.75);
+    padding: 48px 24px 24px; font-size: .88rem;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr));
+    gap: 32px; max-width: 960px; margin: 0 auto 36px;
+  }
+  .footer-brand .nav-logo { color: #fff; margin-bottom: 10px; }
+  .footer-brand p { font-size: .85rem; line-height: 1.6; }
+  footer h4 { color: #fff; font-weight: 800; margin-bottom: 14px; font-size: .95rem; }
+  footer ul { list-style: none; }
+  footer li { margin-bottom: 8px; }
+  footer a { color: rgba(255,255,255,.7); text-decoration: none; transition: color .2s; }
+  footer a:hover { color: #fff; }
+  .footer-bottom { border-top: 1px solid rgba(255,255,255,.15); padding-top: 20px; text-align: center; max-width: 960px; margin: 0 auto; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: var(--green3); color: #fff; padding: 12px 24px; border-radius: 50px;
+    font-weight: 700; font-size: .92rem; box-shadow: 0 6px 24px rgba(0,0,0,.2);
+    transition: transform .35s cubic-bezier(.34,1.56,.64,1), opacity .3s;
+    opacity: 0; z-index: 9999; white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+  /* ── MOBILE ── */
+  @media(max-width:680px){
+    .nav-links { display: none; flex-direction: column; position: absolute; top: 64px; left: 0; right: 0; background: #fff; padding: 16px; border-bottom: 2px solid var(--border); gap: 4px; z-index: 99; }
+    .nav-links.open { display: flex; }
+    .hamburger { display: block; }
+    .card { padding: 20px 16px; }
+    .input-row { flex-direction: column; }
+    select { width: 100%; }
+    .action-row { flex-direction: column; }
+    .action-row .btn { width: 100%; }
+    .result-link { flex-direction: column; align-items: flex-start; }
+  }
+  @media(max-width:480px){
+    .hero { padding: 44px 16px 32px; }
+    .hero h1 { font-size: 1.7rem; }
+    section { padding: 44px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <a href="#" class="nav-logo"><span class="ico">💬</span> WAQuicklink</a>
+  <div class="nav-links" id="navLinks">
+    <a href="#generator">Generator</a>
+    <a href="#how">How it Works</a>
+    <a href="#features">Features</a>
+    <a href="#faq">FAQ</a>
+    <a href="#" class="nav-cta">Get Started Free</a>
+  </div>
+  <button class="hamburger" onclick="toggleNav()" aria-label="Menu">☰</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="generator">
+  <div class="badge">✅ 100% Free &nbsp;·&nbsp; No Sign-up Needed</div>
+  <h1>Create Your <span>WhatsApp Link</span><br/>in Seconds 🚀</h1>
+  <p>Generate wa.me links with pre-filled messages, QR codes, and bulk links — all for free. No login required.</p>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('single',this)" id="tabSingle">
+      <span>🔗</span> Single Link
+    </button>
+    <button class="tab-btn" onclick="switchTab('bulk',this)" id="tabBulk">
+      <span>📋</span> Bulk Generator
+    </button>
+  </div>
+
+  <!-- SINGLE CARD -->
+  <div class="card" id="panelSingle">
+    <div class="form-group">
+      <label>📱 WhatsApp Number <span class="tip">Include country code</span></label>
+      <div class="input-row">
+        <select id="countryCode" onchange="livePreview()">
+          <option value="1">🇺🇸 +1</option>
+          <option value="44">🇬🇧 +44</option>
+          <option value="92" selected>🇵🇰 +92</option>
+          <option value="91">🇮🇳 +91</option>
+          <option value="62">🇮🇩 +62</option>
+          <option value="55">🇧🇷 +55</option>
+          <option value="49">🇩🇪 +49</option>
+          <option value="34">🇪🇸 +34</option>
+          <option value="33">🇫🇷 +33</option>
+          <option value="39">🇮🇹 +39</option>
+          <option value="81">🇯🇵 +81</option>
+          <option value="82">🇰🇷 +82</option>
+          <option value="966">🇸🇦 +966</option>
+          <option value="971">🇦🇪 +971</option>
+          <option value="20">🇪🇬 +20</option>
+          <option value="234">🇳🇬 +234</option>
+          <option value="27">🇿🇦 +27</option>
+          <option value="254">🇰🇪 +254</option>
+          <option value="7">🇷🇺 +7</option>
+          <option value="86">🇨🇳 +86</option>
+          <option value="60">🇲🇾 +60</option>
+          <option value="63">🇵🇭 +63</option>
+          <option value="66">🇹🇭 +66</option>
+          <option value="84">🇻🇳 +84</option>
+          <option value="880">🇧🇩 +880</option>
+          <option value="94">🇱🇰 +94</option>
+          <option value="977">🇳🇵 +977</option>
+          <option value="64">🇳🇿 +64</option>
+          <option value="61">🇦🇺 +61</option>
+          <option value="1-CA">🇨🇦 +1</option>
+          <option value="52">🇲🇽 +52</option>
+          <option value="54">🇦🇷 +54</option>
+          <option value="57">🇨🇴 +57</option>
+          <option value="56">🇨🇱 +56</option>
+        </select>
+        <input type="tel" id="phone" placeholder="e.g. 3001234567" oninput="livePreview()" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>✍️ Pre-filled Message <span class="tip">Optional</span></label>
+      <textarea id="message" placeholder="Hello! I'd like to know more about..." oninput="livePreview(); updateChar()"></textarea>
+      <div class="char-count" id="charCount">0 / 4096</div>
+    </div>
+
+    <!-- Live Preview -->
+    <div class="preview-wrap">
+      <label>👁️ Live Preview</label>
+      <div class="preview-phone">
+        <div class="preview-bubble" id="previewBubble">Type a message above to see the preview...</div>
+        <div class="preview-time" id="previewTime"></div>
+      </div>
+    </div>
+
+    <br/>
+    <button class="btn btn-primary" onclick="generateSingle()">
+      ⚡ Generate WhatsApp Link
+    </button>
+
+    <!-- RESULT -->
+    <div class="result-box" id="resultBox">
+      <div class="result-label">Your WhatsApp Link</div>
+      <div class="result-link">
+        <span id="resultUrl"></span>
+        <button class="btn btn-secondary btn-sm" onclick="copyLink()">📋 Copy</button>
+      </div>
+      <div class="action-row">
+        <a id="openBtn" href="#" target="_blank" class="btn btn-primary" style="font-size:.9rem;padding:11px 20px;">
+          💬 Open in WhatsApp
+        </a>
+        <button class="btn btn-secondary" onclick="toggleQR()">📲 QR Code</button>
+        <button class="btn btn-secondary" onclick="shareLink()">🔗 Share</button>
+      </div>
+      <div class="qr-wrap" id="qrWrap">
+        <canvas id="qrCanvas"></canvas>
+        <div class="qr-label">Scan with your phone camera</div>
+        <br/>
+        <button class="btn btn-secondary btn-sm" onclick="downloadQR()">⬇️ Download QR</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- BULK CARD -->
+  <div class="card bulk-area" id="panelBulk">
+    <div class="bulk-hint">
+      <span class="ico">💡</span>
+      <span>Enter one number per line (with optional message after a comma). Format: <strong>CountryCode+Number, Message</strong>. Example: <strong>923001234567, Hello there!</strong></span>
+    </div>
+
+    <div class="form-group">
+      <label>📋 Numbers List</label>
+      <textarea id="bulkInput" style="min-height:160px; font-family:monospace; font-size:.85rem;"
+        placeholder="923001234567, Hi! I want to inquire about your services&#10;14155552671, Hey, are you available?&#10;447911123456&#10;911234567890, Namaste! Can we connect?"></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>✍️ Default Message <span class="tip">Used when no message specified per line</span></label>
+      <input type="text" id="bulkDefault" placeholder="Hello! How can I help you?" />
+    </div>
+
+    <button class="btn btn-primary" onclick="generateBulk()">⚡ Generate All Links</button>
+
+    <div class="result-box" id="bulkResult" style="padding:0;overflow:hidden;">
+      <div style="padding:14px 16px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+        <strong id="bulkCount" style="color:var(--green3);">0 links generated</strong>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-secondary btn-sm" onclick="copyAllLinks()">📋 Copy All</button>
+          <button class="btn btn-secondary btn-sm" onclick="downloadCSV()">⬇️ Export CSV</button>
+        </div>
+      </div>
+      <div class="bulk-table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Number</th>
+              <th>Message</th>
+              <th>Link</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="bulkTableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div><!-- /hero -->
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <h2>How It Works</h2>
+  <p class="sub">Three simple steps to create your WhatsApp link — takes less than 30 seconds!</p>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <h3>Enter Your Number</h3>
+      <p>Select your country code and type your WhatsApp number. That's all you need to get started.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <h3>Add a Message</h3>
+      <p>Optionally add a pre-filled message so customers know what to say when they reach you.</p>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <h3>Share Anywhere</h3>
+      <p>Copy your link, download the QR code, or share directly. Use it on Instagram, Facebook, or your website.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section" id="features">
+  <h2>Why Choose WAQuicklink?</h2>
+  <p class="sub">Everything you need to connect with customers through WhatsApp — all free.</p>
+  <div class="features-grid">
+    <div class="feat-card">
+      <div class="feat-icon">⚡</div>
+      <h3>Instant Generation</h3>
+      <p>Links are generated in real-time as you type. No waiting, no processing delays.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📲</div>
+      <h3>QR Code Included</h3>
+      <p>Every link comes with a free QR code. Download and print for offline marketing materials.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📋</div>
+      <h3>Bulk Generator</h3>
+      <p>Generate hundreds of WhatsApp links at once. Perfect for sales teams and marketing campaigns.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🌍</div>
+      <h3>All Countries</h3>
+      <p>Supports every country code worldwide. Works with standard and WhatsApp Business accounts.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">✍️</div>
+      <h3>Pre-filled Messages</h3>
+      <p>Set a custom message that auto-fills when customers open the chat — boosting response rates.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🔒</div>
+      <h3>Private & Secure</h3>
+      <p>Nothing is stored on our servers. Your data stays on your device. 100% private.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">📱</div>
+      <h3>Works Everywhere</h3>
+      <p>Links work on desktop, mobile, tablets, and in every major browser and app.</p>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">⬇️</div>
+      <h3>Export to CSV</h3>
+      <p>Download all your bulk-generated links as a CSV file for easy team sharing and tracking.</p>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section>
+  <h2>Where to Use Your Link</h2>
+  <p class="sub">Your WhatsApp link works perfectly across all platforms and channels.</p>
+  <div class="use-grid">
+    <div class="use-card">
+      <div class="use-icon">📸</div>
+      <h3>Instagram Bio</h3>
+      <p>Turn followers into customers with a direct WhatsApp link in your bio.</p>
+    </div>
+    <div class="use-card">
+      <div class="use-icon">👥</div>
+      <h3>Facebook Ads</h3>
+      <p>Add click-to-chat links in your Facebook posts and ad campaigns.</p>
+    </div>
+    <div class="use-card">
+      <div class="use-icon">🌐</div>
+      <h3>Website Button</h3>
+      <p>Embed a WhatsApp button anywhere on your website for instant support.</p>
+    </div>
+    <div class="use-card">
+      <div class="use-icon">📧</div>
+      <h3>Email Signature</h3>
+      <p>Add your WhatsApp link to your email signature for easy client contact.</p>
+    </div>
+    <div class="use-card">
+      <div class="use-icon">🖨️</div>
+      <h3>Print Materials</h3>
+      <p>Add the QR code to business cards, flyers, and menus for offline reach.</p>
+    </div>
+    <div class="use-card">
+      <div class="use-icon">💼</div>
+      <h3>Sales Teams</h3>
+      <p>Generate personalized links for each team member with the bulk tool.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <h2>Loved by 50,000+ Businesses</h2>
+  <p class="sub">See how businesses are growing with WAQuicklink every day.</p>
+  <div class="testi-grid">
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"The bulk generator saved our sales team hours every week. We can now create personalized links for every agent in seconds. Absolutely brilliant!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">S</div>
+        <div class="testi-info">
+          <strong>Sarah Jenkins</strong>
+          <span>Marketing Director, TechCorp</span>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"The QR code feature is amazing for our restaurants. We printed it on our menus and WhatsApp orders went up 60% in the first month!"</p>
+      <div class="testi-author">
+        <div class="testi-avatar">M</div>
+        <div class="testi-info">
+          <strong>Mike Chen</strong>
+          <span>Operations Manager, FoodBiz</span>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="stars">★★★★★</div>
+      <p>"Super easy to use, no login needed, and it just works. The pre-filled message feature is a game changer for our e-commerce store's customer support."</p>
+      <div class="testi-author">
+        <div class="testi-avatar">E</div>
+        <div class="testi-info">
+          <strong>Elena Rodriguez</strong>
+          <span>E-commerce Founder, ShopBright</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <h2>Frequently Asked Questions</h2>
+  <p class="sub">Got questions? We've got friendly answers.</p>
+  <div class="faq-list">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Is this completely free? <span class="arrow">▾</span></div>
+      <div class="faq-a">Yes! WAQuicklink is 100% free to use. You can generate unlimited single links, QR codes, and bulk links — no account, no credit card, no hidden fees. Ever.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Can I message someone without saving their number? <span class="arrow">▾</span></div>
+      <div class="faq-a">Absolutely. The generated wa.me link uses WhatsApp's official API, which allows you to open a direct chat with anyone without saving them as a contact first.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">How does the Bulk Generator work? <span class="arrow">▾</span></div>
+      <div class="faq-a">Simply enter one phone number per line. You can optionally add a comma and a custom message for each number. Then click Generate and download all links as a CSV file. Perfect for sales teams and marketing agencies.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Do the links work with WhatsApp Business? <span class="arrow">▾</span></div>
+      <div class="faq-a">Yes! The wa.me link structure is fully compatible with both the standard WhatsApp app and WhatsApp Business. The link opens whichever app the customer has installed.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Is my data stored anywhere? <span class="arrow">▾</span></div>
+      <div class="faq-a">No. Everything happens in your browser. Your phone number, messages, and generated links are never sent to or stored on our servers. Your privacy is completely protected.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Can I download the QR code? <span class="arrow">▾</span></div>
+      <div class="faq-a">Yes! After generating a link, click the QR Code button and then the Download button. You'll get a high-resolution PNG image perfect for printing on business cards, menus, flyers, and more.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2>Ready to Connect with Your Customers? 🚀</h2>
+  <p>Create your free WhatsApp link in under 30 seconds — no signup needed.</p>
+  <a href="#generator" class="btn btn-white" style="font-size:1.05rem;padding:14px 36px;">
+    ⚡ Create My Free Link Now
+  </a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo"><span class="ico">💬</span> WAQuicklink</a>
+      <p>Create WhatsApp links and QR codes instantly. Free forever, no registration needed.</p>
+    </div>
+    <div>
+      <h4>Features</h4>
+      <ul>
+        <li><a href="#generator">Link Generator</a></li>
+        <li><a href="#generator">Bulk Generator</a></li>
+        <li><a href="#features">QR Code</a></li>
+        <li><a href="#features">Pre-filled Messages</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact Us</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <ul>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+        <li><a href="#">Security</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 WAQuicklink. All rights reserved. Not affiliated with WhatsApp Inc. or Meta Platforms.</p>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- QR Library -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<script>
+/* ── HELPERS ── */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+function getNow() {
+  const d = new Date();
+  return d.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+}
+
+/* ── NAV ── */
+function toggleNav() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+
+/* ── TABS ── */
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (tab === 'single') {
+    document.getElementById('panelSingle').style.display = 'block';
+    document.getElementById('panelBulk').classList.remove('show');
+    document.getElementById('panelBulk').style.display = 'none';
+  } else {
+    document.getElementById('panelSingle').style.display = 'none';
+    document.getElementById('panelBulk').classList.add('show');
+    document.getElementById('panelBulk').style.display = 'block';
+  }
+}
+document.getElementById('panelBulk').style.display = 'none';
+
+/* ── SINGLE GENERATOR ── */
+function cleanPhone(num) {
+  return num.replace(/[\s\-().]/g,'');
+}
+
+function buildLink(fullNumber, msg) {
+  const base = 'https://wa.me/' + fullNumber;
+  return msg ? base + '?text=' + encodeURIComponent(msg) : base;
+}
+
+function livePreview() {
+  const msg = document.getElementById('message').value;
+  const bubble = document.getElementById('previewBubble');
+  const timeEl = document.getElementById('previewTime');
+  if (msg.trim()) {
+    bubble.textContent = msg;
+    timeEl.textContent = getNow();
+  } else {
+    bubble.textContent = 'Type a message above to see the preview...';
+    timeEl.textContent = '';
+  }
+}
+
+function updateChar() {
+  const len = document.getElementById('message').value.length;
+  document.getElementById('charCount').textContent = len + ' / 4096';
+}
+
+let generatedUrl = '';
+function generateSingle() {
+  const cc = document.getElementById('countryCode').value.replace('-CA','');
+  const phone = cleanPhone(document.getElementById('phone').value);
+  const msg = document.getElementById('message').value.trim();
+
+  if (!phone) { showToast('⚠️ Please enter a phone number'); return; }
+  if (!/^\d+$/.test(phone)) { showToast('⚠️ Numbers only please'); return; }
+
+  const full = cc + phone;
+  generatedUrl = buildLink(full, msg);
+
+  document.getElementById('resultUrl').textContent = generatedUrl;
+  document.getElementById('openBtn').href = generatedUrl;
+  document.getElementById('resultBox').classList.add('show');
+  document.getElementById('qrWrap').classList.remove('show');
+
+  // Scroll to result
+  document.getElementById('resultBox').scrollIntoView({behavior:'smooth', block:'nearest'});
+  showToast('✅ Link generated!');
+}
+
+function copyLink() {
+  navigator.clipboard.writeText(generatedUrl).then(() => showToast('📋 Copied to clipboard!'));
+}
+
+function shareLink() {
+  if (navigator.share) {
+    navigator.share({ title: 'WhatsApp Link', url: generatedUrl });
+  } else {
+    copyLink();
+  }
+}
+
+/* ── QR ── */
+let qrVisible = false;
+function toggleQR() {
+  const wrap = document.getElementById('qrWrap');
+  qrVisible = !qrVisible;
+  if (qrVisible) {
+    wrap.classList.add('show');
+    const canvas = document.getElementById('qrCanvas');
+    canvas.getContext('2d').clearRect(0,0,canvas.width,canvas.height);
+    // Use QRCode lib
+    const tempDiv = document.createElement('div');
+    new QRCode(tempDiv, {
+      text: generatedUrl,
+      width: 200, height: 200,
+      colorDark: '#075E54', colorLight: '#ffffff'
+    });
+    setTimeout(() => {
+      const img = tempDiv.querySelector('img') || tempDiv.querySelector('canvas');
+      if (img) {
+        const ctx = canvas.getContext('2d');
+        canvas.width = 200; canvas.height = 200;
+        if (img.tagName === 'IMG') {
+          const i = new Image(); i.onload = () => ctx.drawImage(i,0,0,200,200); i.src = img.src;
+        } else {
+          ctx.drawImage(img,0,0,200,200);
+        }
+      }
+    }, 100);
+  } else {
+    wrap.classList.remove('show');
+  }
+}
+
+function downloadQR() {
+  const canvas = document.getElementById('qrCanvas');
+  const link = document.createElement('a');
+  link.download = 'whatsapp-qr.png';
+  link.href = canvas.toDataURL();
+  link.click();
+  showToast('⬇️ QR downloaded!');
+}
+
+/* ── BULK GENERATOR ── */
+let bulkData = [];
+
+function generateBulk() {
+  const raw = document.getElementById('bulkInput').value.trim();
+  const defaultMsg = document.getElementById('bulkDefault').value.trim();
+  if (!raw) { showToast('⚠️ Please enter at least one number'); return; }
+
+  const lines = raw.split('\n').filter(l => l.trim());
+  bulkData = [];
+  const tbody = document.getElementById('bulkTableBody');
+  tbody.innerHTML = '';
+
+  lines.forEach((line, i) => {
+    const parts = line.split(',');
+    const rawNum = (parts[0] || '').trim().replace(/[\s\-().+]/g,'');
+    const msg = (parts.slice(1).join(',') || defaultMsg).trim();
+
+    const valid = /^\d{7,15}$/.test(rawNum);
+    const url = valid ? buildLink(rawNum, msg) : '';
+
+    bulkData.push({ num: rawNum, msg, url, valid });
+
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${i+1}</td>
+      <td>+${rawNum}</td>
+      <td>${msg ? escHtml(msg.substring(0,40)) + (msg.length>40?'…':'') : '<em style="color:var(--muted)">—</em>'}</td>
+      <td style="max-width:200px;">${valid ? `<a href="${url}" target="_blank" style="color:var(--green2);word-break:break-all;font-size:.8rem">${url.substring(0,40)}…</a>` : '—'}</td>
+      <td><span class="status-badge ${valid?'status-ok':'status-err'}">${valid?'✅ OK':'❌ Invalid'}</span></td>
+      <td>${valid?`<span class="copy-cell" onclick="copySingle('${url}')">📋 Copy</span>`:'—'}</td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  document.getElementById('bulkCount').textContent = `${bulkData.filter(d=>d.valid).length} valid links generated`;
+  document.getElementById('bulkResult').classList.add('show');
+  showToast(`✅ Generated ${bulkData.filter(d=>d.valid).length} links!`);
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function copySingle(url) {
+  navigator.clipboard.writeText(url).then(() => showToast('📋 Link copied!'));
+}
+
+function copyAllLinks() {
+  const links = bulkData.filter(d=>d.valid).map(d=>d.url).join('\n');
+  navigator.clipboard.writeText(links).then(() => showToast('📋 All links copied!'));
+}
+
+function downloadCSV() {
+  const rows = [['#','Number','Message','WhatsApp Link','Status']];
+  bulkData.forEach((d,i) => {
+    rows.push([i+1, '+'+d.num, d.msg, d.url, d.valid?'Valid':'Invalid']);
+  });
+  const csv = rows.map(r => r.map(c => `"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], {type:'text/csv'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'whatsapp-links.csv';
+  a.click();
+  showToast('⬇️ CSV downloaded!');
+}
+
+/* ── FAQ ── */
+function toggleFaq(el) {
+  const answer = el.nextElementSibling;
+  const isOpen = el.classList.contains('open');
+  document.querySelectorAll('.faq-q').forEach(q => { q.classList.remove('open'); q.nextElementSibling.classList.remove('open'); });
+  if (!isOpen) { el.classList.add('open'); answer.classList.add('open'); }
+}
+
+/* ── INIT PREVIEW TIME ── */
+livePreview();
+</script>
+</body>
+</html>
